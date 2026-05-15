@@ -1,3 +1,5 @@
+import { injectSnapshotBridge } from './srcdoc';
+
 /**
  * React-component artifact preview srcdoc builder.
  *
@@ -108,7 +110,7 @@ export function buildReactComponentSrcdoc(
     babelUrl ?? `${origin}${DEFAULT_BABEL_URL_PATH}`;
   const safeRuntimeUrl = escapeHtml(resolvedRuntimeUrl);
   const safeBabelUrl = escapeHtml(resolvedBabelUrl);
-  return `<!doctype html>
+  const doc = `<!doctype html>
 <html>
   <head>
     <meta charset="utf-8" />
@@ -253,6 +255,12 @@ export function buildReactComponentSrcdoc(
     </script>
   </body>
 </html>`;
+  // Reuse the HTML preview's snapshot bridge so the Draw button's
+  // "send drawing" capture works for React previews too. The bridge
+  // listens for `od:snapshot` postMessages, serializes the iframe DOM,
+  // rasterizes it via SVG <foreignObject>, and replies with a dataUrl.
+  // Same protocol PreviewDrawOverlay already speaks for HTML artifacts.
+  return injectSnapshotBridge(doc);
 }
 
 /**

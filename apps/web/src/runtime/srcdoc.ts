@@ -108,7 +108,7 @@ function injectSrcdocTransportActivationBridge(doc: string): string {
   return injectBeforeBodyEnd(doc, script);
 }
 
-function injectSnapshotBridge(doc: string): string {
+export function injectSnapshotBridge(doc: string): string {
   const script = `<script data-od-snapshot-bridge>(function(){
   function copyComputedStyle(source, target){
     if (!source || !target || source.nodeType !== 1 || target.nodeType !== 1) return;
