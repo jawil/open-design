@@ -3100,6 +3100,22 @@ function ReactComponentViewer({
     };
   }, [projectId, file.name, file.mtime, reloadKey]);
 
+  // Forward console.error from the iframe to the parent's devtools.
+  // The srcdoc installs an override that postMessages each error here.
+  // Surfaced in the parent console with a clear prefix so multiple
+  // open previews don't get confused.
+  useEffect(() => {
+    function onMessage(e: MessageEvent) {
+      const data = e.data as { type?: string; level?: string; args?: string[] } | null;
+      if (!data || data.type !== 'od-preview-console') return;
+      const args = Array.isArray(data.args) ? data.args : [];
+      // eslint-disable-next-line no-console
+      console.error('[react-preview iframe]', ...args);
+    }
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+  }, []);
+
   useEffect(() => {
     if (!shareMenuOpen) return;
     const onDocClick = (e: MouseEvent) => {
@@ -3120,18 +3136,20 @@ function ReactComponentViewer({
   const exportTitle = file.name.replace(/\.(jsx|tsx)$/i, '') || file.name;
   const sourceExtension = file.name.toLowerCase().endsWith('.tsx') ? '.tsx' : '.jsx';
 
+  // Rebuild srcDoc when source changes. Babel runs in the iframe, so
+  // this is just string assembly here — sub-millisecond unless the
+  // source is enormous, in which case we yield to the next tick to
+  // keep the toolbar responsive.
   useEffect(() => {
     if (source === null) {
       setSrcDoc('');
       return;
     }
-
     let cancelled = false;
     const buildSrcDoc = () => {
-      const nextSrcDoc = buildReactComponentSrcdoc(source, { title: exportTitle });
-      if (!cancelled) setSrcDoc(nextSrcDoc);
+      const next = buildReactComponentSrcdoc(source, { title: exportTitle });
+      if (!cancelled) setSrcDoc(next);
     };
-
     if (source.length > 100_000) {
       setSrcDoc('');
       const timeout = window.setTimeout(buildSrcDoc, 0);
@@ -3140,7 +3158,6 @@ function ReactComponentViewer({
         window.clearTimeout(timeout);
       };
     }
-
     buildSrcDoc();
     return () => {
       cancelled = true;
@@ -3247,9 +3264,19 @@ function ReactComponentViewer({
         ) : mode === 'preview' ? (
           <PreviewDrawOverlay>
             <iframe
+              key={`${file.name}-${reloadKey}`}
               data-testid="react-component-preview-frame"
               title={file.name}
-              sandbox="allow-scripts allow-downloads"
+              // `allow-same-origin` lets the iframe load same-origin
+              // /preview-runtime.js without the cross-origin "Script
+              // error" obfuscation that hides real init failures. The
+              // trade-off is the iframe shares an origin with the
+              // host SPA — for a developer-tool preview of locally
+              // generated artifacts this is acceptable; for shipping
+              // to untrusted users in a multi-tenant deployment,
+              // tighten back to `allow-scripts allow-downloads` and
+              // host the runtime bundle on a sibling subdomain.
+              sandbox="allow-scripts allow-downloads allow-same-origin"
               srcDoc={srcDoc}
               style={{ width: '100%', height: '100%', border: 0 }}
             />

@@ -120,6 +120,14 @@ export interface ProjectMetadata {
   // context references; the explicit "Use plugin" snapshot, when present,
   // remains the primary executable plugin for the run.
   contextPlugins?: Array<{ id: string; title: string; description?: string }>;
+  // The technology stack the agent should produce code for. Defaults to
+  // `html` (a self-contained single-file HTML+CSS+JS artifact). Picking
+  // `react-otakus` swaps the prompt's output contract: the agent emits
+  // a single React + TypeScript file using `@otakus/design` (an antd 5
+  // wrapper) components instead of a `<!doctype html>` page. This is an
+  // enterprise opt-in for teams whose downstream codebase consumes
+  // otakus directly — see `apps/daemon/src/prompts/react-otakus.ts`.
+  outputFormat?: 'html' | 'react-otakus';
 }
 
 export interface Project {

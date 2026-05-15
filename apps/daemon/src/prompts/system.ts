@@ -33,6 +33,10 @@ import { OFFICIAL_DESIGNER_PROMPT } from './official-system.js';
 import { DISCOVERY_AND_PHILOSOPHY } from './discovery.js';
 import { DECK_FRAMEWORK_DIRECTIVE } from './deck-framework.js';
 import { MEDIA_GENERATION_CONTRACT } from './media-contract.js';
+import {
+  REACT_OTAKUS_OUTPUT_DIRECTIVE,
+  shouldRenderReactOtakusDirective,
+} from './react-otakus.js';
 import { IMAGE_MODELS } from '../media-models.js';
 import { renderPanelPrompt } from './panel.js';
 import { defaultCritiqueConfig, type CritiqueConfig } from '@open-design/contracts/critique';
@@ -127,6 +131,7 @@ type ProjectMetadata = {
     title?: string | null;
     description?: string | null;
   }> | null;
+  outputFormat?: 'html' | 'react-otakus' | null;
 };
 type ProjectTemplate = { name: string; description?: string | null; files: Array<{ name: string; content: string }> };
 type AudioVoiceOption = {
@@ -459,6 +464,18 @@ export function composeSystemPrompt({
     if (codexImagegenOverride) {
       parts.push(codexImagegenOverride);
     }
+  }
+
+  // React + @otakus/design output-format opt-in. Pinned LATE so it
+  // overrides the "<artifact type='text/html'>" wording baked into
+  // OFFICIAL_DESIGNER_PROMPT and the various skill bodies. Skipped on
+  // media surfaces (image / video / audio) — those have their own
+  // generation contract and React isn't a meaningful output there.
+  if (
+    !isMediaSurface &&
+    shouldRenderReactOtakusDirective(metadata?.outputFormat)
+  ) {
+    parts.push(REACT_OTAKUS_OUTPUT_DIRECTIVE);
   }
 
   // Critique Theater addendum. When cfg.enabled is true the panel protocol

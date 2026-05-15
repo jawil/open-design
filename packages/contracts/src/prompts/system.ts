@@ -34,6 +34,10 @@ import { OFFICIAL_DESIGNER_PROMPT } from './official-system.js';
 import { DISCOVERY_AND_PHILOSOPHY } from './discovery.js';
 import { DECK_FRAMEWORK_DIRECTIVE } from './deck-framework.js';
 import { MEDIA_GENERATION_CONTRACT } from './media-contract.js';
+import {
+  REACT_OTAKUS_OUTPUT_DIRECTIVE,
+  shouldRenderReactOtakusDirective,
+} from './react-otakus.js';
 
 export const BASE_SYSTEM_PROMPT = OFFICIAL_DESIGNER_PROMPT;
 const ELEVENLABS_VOICE_PROMPT_OPTION_LIMIT = 100;
@@ -318,6 +322,18 @@ export function composeSystemPrompt({
 
   if (activeDesignSystemBody && activeDesignSystemBody.length > 0) {
     parts.push(ACTIVE_DESIGN_SYSTEM_VISUAL_DIRECTION_OVERRIDE);
+  }
+
+  // React + @otakus/design output-format opt-in (mirrors apps/daemon
+  // composer). Pinned LATE so it overrides the "<artifact type='text/html'>"
+  // wording baked into OFFICIAL_DESIGNER_PROMPT and the various skill
+  // bodies. Skipped on media surfaces — those have their own contract
+  // and React isn't a meaningful output there.
+  if (
+    !isMediaSurface &&
+    shouldRenderReactOtakusDirective(metadata?.outputFormat)
+  ) {
+    parts.push(REACT_OTAKUS_OUTPUT_DIRECTIVE);
   }
 
   return parts.join('');

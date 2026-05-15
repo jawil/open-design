@@ -1,0 +1,162 @@
+{
+  "version": "1.0.0",
+  "environments": [
+    {
+      "id": "test",
+      "name": "测试环境",
+      "type": "TEST",
+      "icon": "beaker",
+      "order": 1
+    },
+    {
+      "id": "uat",
+      "name": "UAT环境",
+      "type": "UAT",
+      "icon": "server",
+      "order": 2
+    },
+    {
+      "id": "pp",
+      "name": "预发环境",
+      "type": "PP",
+      "icon": "cloud",
+      "order": 3
+    },
+    {
+      "id": "prod",
+      "name": "生产环境",
+      "type": "PROD",
+      "icon": "rocket",
+      "order": 4
+    }
+  ],
+  "currentEnvironment": "TEST",
+  "tenants": [
+    {
+      "id": "test",
+      "name": "mihoyo",
+      "testBranch": "test",
+      "enabled": true,
+      "environment": "TEST"
+    },
+    {
+      "id": "uat",
+      "name": "mihoyo",
+      "testBranch": "uat",
+      "enabled": false,
+      "environment": "UAT"
+    },
+    {
+      "id": "pp",
+      "name": "mihoyo",
+      "testBranch": "pp",
+      "enabled": false,
+      "environment": "PP"
+    },
+    {
+      "id": "prod",
+      "name": "mihoyo",
+      "testBranch": "prod",
+      "enabled": false,
+      "environment": "PROD"
+    },
+    {
+      "id": "oversea-test",
+      "name": "hoyoverse",
+      "testBranch": "oversea-test",
+      "enabled": false,
+      "environment": "TEST"
+    },
+    {
+      "id": "oversea-uat",
+      "name": "hoyoverse",
+      "testBranch": "oversea-uat",
+      "enabled": false,
+      "environment": "UAT"
+    },
+    {
+      "id": "oversea-pp",
+      "name": "hoyoverse",
+      "testBranch": "oversea-pp",
+      "enabled": false,
+      "environment": "PP"
+    },
+    {
+      "id": "oversea-prod",
+      "name": "hoyoverse",
+      "testBranch": "oversea-prod",
+      "enabled": false,
+      "environment": "PROD"
+    },
+    {
+      "id": "lml-test",
+      "name": "lml国内",
+      "testBranch": "lml-test",
+      "enabled": false,
+      "environment": "TEST"
+    },
+    {
+      "id": "lml-uat",
+      "name": "lml国内",
+      "testBranch": "lml-uat",
+      "enabled": false,
+      "environment": "UAT"
+    },
+    {
+      "id": "lml-pp",
+      "name": "lml国内",
+      "testBranch": "lml-pp",
+      "enabled": false,
+      "environment": "PP"
+    },
+    {
+      "id": "lml-prod",
+      "name": "lml国内",
+      "testBranch": "lml-prod",
+      "enabled": false,
+      "environment": "PROD"
+    },
+    {
+      "id": "lml-inc-test",
+      "name": "lml海外",
+      "testBranch": "lml-inc-test",
+      "enabled": false,
+      "environment": "TEST"
+    },
+    {
+      "id": "lml-inc-uat",
+      "name": "lml海外",
+      "testBranch": "lml-inc-uat",
+      "enabled": false,
+      "environment": "UAT"
+    },
+    {
+      "id": "lml-inc-pp",
+      "name": "lml海外",
+      "testBranch": "lml-inc-pp",
+      "enabled": false,
+      "environment": "PP"
+    },
+    {
+      "id": "lml-inc-prod",
+      "name": "lml海外",
+      "testBranch": "lml-inc-prod",
+      "enabled": false,
+      "environment": "PROD"
+    }
+  ],
+  "branchRules": {
+    "prefixes": [
+      "feat",
+      "feature",
+      "hotfix",
+      "bugfix",
+      "fix",
+      "v",
+      "version"
+    ],
+    "activeDays": 30,
+    "onlyMyBranches": false
+  },
+  "startCommands": []
+}

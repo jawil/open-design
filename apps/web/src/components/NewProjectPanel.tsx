@@ -90,6 +90,32 @@ type TranslateFn = (key: keyof Dict, vars?: Record<string, string | number>) => 
 
 type NewProjectPlatform = Exclude<ProjectPlatform, 'auto'>;
 
+// Tech-stack opt-in. Default 'html' preserves the legacy single-file
+// <!doctype html> deliverable. 'react-otakus' swaps the agent's output
+// contract via packages/contracts/prompts/react-otakus.ts to a single
+// React + TypeScript file using @otakus/design (an antd 5 wrapper).
+// Adding new stacks: extend this array, the OutputFormat union in
+// packages/contracts/src/api/projects.ts ProjectMetadata, and the
+// matching directive in apps/daemon/src/prompts/.
+type OutputFormat = 'html' | 'react-otakus';
+
+const OUTPUT_FORMATS: Array<{
+  value: OutputFormat;
+  label: string;
+  hint: string;
+}> = [
+  {
+    value: 'html',
+    label: 'HTML + Tailwind',
+    hint: '默认 — 单文件 <!doctype html> 原型',
+  },
+  {
+    value: 'react-otakus',
+    label: 'React + @otakus/design',
+    hint: '企业版 — 直出 React + TypeScript 组件,基于 antd 5 风格的 otakus 组件库',
+  },
+];
+
 const DESIGN_PLATFORMS: Array<{
   value: NewProjectPlatform;
   labelKey: keyof Dict;
@@ -260,6 +286,7 @@ export function NewProjectPanel({
     'high-fidelity',
   );
   const [platformTargets, setPlatformTargets] = useState<NewProjectPlatform[]>(['responsive']);
+  const [outputFormat, setOutputFormat] = useState<OutputFormat>('html');
   const [includeLandingPage, setIncludeLandingPage] = useState(false);
   const [includeOsWidgets, setIncludeOsWidgets] = useState(false);
   const [speakerNotes, setSpeakerNotes] = useState(false);
@@ -515,6 +542,7 @@ export function NewProjectPanel({
       mediaSurface,
       fidelity,
       platformTargets,
+      outputFormat,
       includeLandingPage,
       includeOsWidgets,
       speakerNotes,
@@ -745,6 +773,10 @@ export function NewProjectPanel({
 
         {tab === 'prototype' || tab === 'live-artifact' || tab === 'template' || tab === 'other' ? (
           <PlatformPicker value={platformTargets} onChange={setPlatformTargets} />
+        ) : null}
+
+        {tab === 'prototype' || tab === 'live-artifact' || tab === 'template' || tab === 'other' ? (
+          <OutputFormatPicker value={outputFormat} onChange={setOutputFormat} />
         ) : null}
 
         {tab === 'prototype' || tab === 'live-artifact' || tab === 'template' || tab === 'other' ? (
@@ -1029,6 +1061,103 @@ function PlatformPicker({
                   >
                     {active ? '✓' : ''}
                   </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function OutputFormatPicker({
+  value,
+  onChange,
+}: {
+  value: OutputFormat;
+  onChange: (v: OutputFormat) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const wrapRef = useRef<HTMLDivElement | null>(null);
+  const listboxId = useId();
+
+  useEffect(() => {
+    if (!open) return;
+    function onPointer(e: MouseEvent) {
+      if (wrapRef.current?.contains(e.target as Node)) return;
+      setOpen(false);
+    }
+    function onKey(e: KeyboardEvent) {
+      if (e.key === 'Escape') setOpen(false);
+    }
+    const tid = window.setTimeout(() => {
+      document.addEventListener('mousedown', onPointer);
+      document.addEventListener('keydown', onKey);
+    }, 0);
+    return () => {
+      window.clearTimeout(tid);
+      document.removeEventListener('mousedown', onPointer);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
+  const selected = OUTPUT_FORMATS.find((o) => o.value === value) ?? OUTPUT_FORMATS[0]!;
+
+  return (
+    <div className="newproj-section ds-picker platform-picker" ref={wrapRef}>
+      <label className="newproj-label">技术栈</label>
+      <button
+        type="button"
+        data-testid="output-format-trigger"
+        className={`ds-picker-trigger${open ? ' open' : ''}`}
+        onClick={() => setOpen((v) => !v)}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-controls={open ? listboxId : undefined}
+      >
+        <span className="ds-picker-meta">
+          <span className="ds-picker-title">{selected.label}</span>
+          <span className="ds-picker-sub">{selected.hint}</span>
+        </span>
+        <Icon
+          name="chevron-down"
+          size={14}
+          className="ds-picker-chevron"
+          style={{ transform: open ? 'rotate(180deg)' : undefined }}
+        />
+      </button>
+      {open ? (
+        <div
+          className="ds-picker-popover"
+          id={listboxId}
+          role="listbox"
+          aria-label="技术栈"
+        >
+          <div className="ds-picker-list">
+            {OUTPUT_FORMATS.map((option) => {
+              const active = value === option.value;
+              return (
+                <button
+                  key={option.value}
+                  type="button"
+                  role="option"
+                  aria-selected={active}
+                  data-testid={`output-format-option-${option.value}`}
+                  className={`ds-picker-item${active ? ' active' : ''}`}
+                  onClick={() => {
+                    onChange(option.value);
+                    setOpen(false);
+                  }}
+                >
+                  <span className="ds-picker-item-text">
+                    <span className="ds-picker-item-title">{option.label}</span>
+                    <span className="ds-picker-item-sub">{option.hint}</span>
+                  </span>
+                  <span
+                    className={`ds-picker-mark radio${active ? ' active' : ''}`}
+                    aria-hidden
+                  />
                 </button>
               );
             })}
@@ -2508,6 +2637,7 @@ function buildMetadata(input: {
   mediaSurface: MediaSurface;
   fidelity: 'wireframe' | 'high-fidelity';
   platformTargets: NewProjectPlatform[];
+  outputFormat: OutputFormat;
   includeLandingPage: boolean;
   includeOsWidgets: boolean;
   speakerNotes: boolean;
@@ -2547,6 +2677,13 @@ function buildMetadata(input: {
   const inspirations = input.inspirationIds.length > 0
     ? { inspirationDesignSystemIds: input.inspirationIds }
     : {};
+  // Only persist outputFormat when it diverges from the legacy default
+  // ('html'). Keeps the metadata payload empty-clean for the 99% of
+  // projects that don't opt into a non-HTML stack.
+  const outputFormatField =
+    input.outputFormat && input.outputFormat !== 'html'
+      ? { outputFormat: input.outputFormat }
+      : {};
   if (input.tab === 'prototype' || input.tab === 'live-artifact') {
     return {
       kind,
@@ -2555,6 +2692,7 @@ function buildMetadata(input: {
       // the panel) — wireframe live artifacts don't make sense.
       fidelity: input.tab === 'live-artifact' ? 'high-fidelity' : input.fidelity,
       ...(input.tab === 'live-artifact' ? { intent: 'live-artifact' as const } : {}),
+      ...outputFormatField,
       ...inspirations,
     };
   }
@@ -2563,7 +2701,7 @@ function buildMetadata(input: {
   }
   if (input.tab === 'template') {
     if (input.templateId == null) {
-      return { kind, ...base, animations: input.animations, ...inspirations };
+      return { kind, ...base, animations: input.animations, ...outputFormatField, ...inspirations };
     }
     const tpl = input.templates.find((x) => x.id === input.templateId);
     // The fallback label is consumed by the agent prompt rather than the
@@ -2574,6 +2712,7 @@ function buildMetadata(input: {
       animations: input.animations,
       templateId: input.templateId,
       templateLabel: tpl?.name ?? 'Saved template',
+      ...outputFormatField,
       ...inspirations,
     };
   }
@@ -2608,7 +2747,7 @@ function buildMetadata(input: {
       ...inspirations,
     };
   }
-  return { kind: 'other', ...base, ...inspirations };
+  return { kind: 'other', ...base, ...outputFormatField, ...inspirations };
 }
 
 function normalizeSelectedPlatforms(platforms: NewProjectPlatform[]): NewProjectPlatform[] {
