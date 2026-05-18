@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Otakus Design — reference components</title>
+    <meta
+      name="description"
+      content="Reference fixture for design-systems/otakus-design. Enterprise B2B
+        component library based on Ant Design 5.x with custom Otakus theme.
+        Primary: #4E5FF6, 6px radius, 3-level shadow system."
+    />
+
+    <style>
+      :root {
+        --primary: #4e5ff6;
+        --primary-hover: #667eff;
+        --primary-active: #3c47d5;
+        --primary-bg: #edf1ff;
+        --primary-border: #c4d1fe;
+
+        --success: #019050;
+        --success-bg: #e2f9e5;
+        --warning: #da8006;
+        --warning-bg: #ffefdd;
+        --error: #dc4947;
+        --error-bg: #ffedea;
+
+        --text: rgba(0, 3, 14, 0.88);
+        --text-secondary: rgba(0, 5, 42, 0.62);
+        --text-description: rgba(2, 6, 43, 0.43);
+        --text-disabled: rgba(3, 7, 51, 0.23);
+
+        --bg-layout: #f8f8fa;
+        --bg-container: #ffffff;
+        --border: rgba(0, 0, 55, 0.13);
+        --border-secondary: rgba(0, 0, 68, 0.08);
+        --fill-tertiary: #f1f1f5;
+        --fill-secondary: #eaeaf0;
+
+        --radius: 6px;
+        --radius-sm: 4px;
+        --radius-lg: 8px;
+
+        --shadow-1: 0px 3px 3px -1px rgba(22, 22, 88, 0.03);
+        --shadow-2: 0px 0px 2px rgba(0,0,68,0.08), 0px 2px 4px rgba(22,22,88,0.03), 0px 12px 24px -2px rgba(0,0,68,0.08);
+        --shadow-3: 0px 0px 2px rgba(0,0,68,0.08), 0px 6px 8px rgba(22,22,88,0.03), 0px 24px 48px -4px rgba(10,10,64,0.11);
+
+        --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+        --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo,
+          Courier, monospace;
+      }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body {
+        font-family: var(--font);
+        font-size: 14px;
+        line-height: 1.5714;
+        color: var(--text);
+        background: var(--bg-layout);
+      }
+
+      .demo { max-width: 1200px; margin: 0 auto; padding: 32px 24px; }
+      .demo h2 {
+        font-size: 20px; font-weight: 600; margin: 32px 0 16px;
+        padding-bottom: 12px; border-bottom: 1px solid var(--border-secondary);
+      }
+      .demo h2:first-child { margin-top: 0; }
+      .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
+
+      /* ── Buttons ──────────────────────────── */
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        height: 32px; padding: 4px 16px; border-radius: var(--radius);
+        font-size: 14px; font-weight: 400; cursor: pointer;
+        transition: all 0.2s cubic-bezier(0.215, 0.61, 0.355, 1);
+        border: 1px solid transparent; text-decoration: none;
+      }
+      .btn-primary {
+        background: var(--primary); color: #fff; border-color: var(--primary);
+      }
+      .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+      .btn-outlined {
+        background: transparent; color: var(--primary); border-color: var(--primary);
+      }
+      .btn-outlined:hover { color: var(--primary-hover); border-color: var(--primary-hover); }
+      .btn-text { background: transparent; color: var(--text); border: none; padding: 4px 8px; }
+      .btn-text:hover { background: var(--fill-tertiary); }
+      .btn-link { background: transparent; color: var(--primary); border: none; padding: 0; height: auto; }
+      .btn-link:hover { color: var(--primary-hover); }
+      .btn-danger { background: var(--error); color: #fff; border-color: var(--error); }
+      .btn:disabled { background: var(--fill-tertiary); color: var(--text-disabled); border-color: var(--fill-secondary); cursor: not-allowed; }
+      .btn-sm { height: 24px; padding: 0 8px; font-size: 12px; border-radius: var(--radius-sm); }
+      .btn-lg { height: 40px; padding: 4px 20px; font-size: 16px; border-radius: var(--radius-lg); }
+      .btn-icon { width: 32px; padding: 0; }
+
+      /* ── Inputs ───────────────────────────── */
+      .input, .select {
+        height: 32px; padding: 4px 12px; border: 1px solid var(--border);
+        border-radius: var(--radius); font-size: 14px; color: var(--text);
+        background: var(--bg-container); outline: none;
+        transition: border-color 0.2s, box-shadow 0.2s;
+      }
+      .input:focus, .select:focus {
+        border-color: var(--primary); box-shadow: 0 0 0 2px rgba(78, 95, 246, 0.1);
+      }
+      .input::placeholder { color: var(--text-description); }
+      .input-search {
+        display: inline-flex; align-items: center; position: relative;
+      }
+      .input-search .input { padding-right: 36px; }
+      .input-search .search-icon {
+        position: absolute; right: 10px; color: var(--text-description);
+        font-size: 14px; pointer-events: none;
+      }
+
+      /* ── Tags ──────────────────────────────── */
+      .tag {
+        display: inline-flex; align-items: center; gap: 6px;
+        padding: 2px 8px; border-radius: var(--radius-sm); font-size: 12px;
+        line-height: 20px; border: 1px solid transparent;
+      }
+      .tag-default { background: var(--fill-tertiary); color: var(--text-secondary); border-color: var(--fill-secondary); }
+      .tag-primary { background: var(--primary-bg); color: var(--primary); border-color: var(--primary-border); }
+      .tag-success { background: var(--success-bg); color: var(--success); border-color: #8be6a1; }
+      .tag-warning { background: var(--warning-bg); color: var(--warning); border-color: #ffc98e; }
+      .tag-error { background: var(--error-bg); color: var(--error); border-color: #ffc6bd; }
+      .status-dot {
+        display: inline-flex; align-items: center; gap: 8px; font-size: 14px;
+      }
+      .status-dot::before {
+        content: ""; width: 6px; height: 6px; border-radius: 50%;
+        background: currentColor; flex-shrink: 0;
+      }
+      .status-dot.success { color: var(--success); }
+      .status-dot.warning { color: var(--warning); }
+      .status-dot.error { color: var(--error); }
+      .status-dot.default { color: var(--text-description); }
+
+      /* ── Card ──────────────────────────────── */
+      .card {
+        background: var(--bg-container); border-radius: var(--radius);
+        box-shadow: var(--shadow-1); padding: 24px;
+      }
+      .card-title {
+        font-size: 16px; font-weight: 600; margin-bottom: 16px;
+        padding-bottom: 12px; border-bottom: 1px solid var(--border-secondary);
+      }
+
+      /* ── Table (antd standard) ─────────────── */
+      .table-wrapper {
+        background: var(--bg-container); border-radius: var(--radius);
+        box-shadow: var(--shadow-1); overflow: hidden;
+      }
+      .table-toolbar {
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 16px 24px;
+      }
+      .table-toolbar-left { display: flex; gap: 12px; align-items: center; }
+      .table-toolbar-right { display: flex; gap: 12px; align-items: center; }
+      table {
+        width: 100%; border-collapse: collapse; font-size: 14px;
+      }
+      thead th {
+        background: #fafafa; text-align: left; padding: 12px 16px;
+        font-weight: 600; color: var(--text); font-size: 14px;
+        border-bottom: 1px solid var(--border-secondary);
+      }
+      tbody td {
+        padding: 12px 16px; border-bottom: 1px solid var(--border-secondary);
+        color: var(--text); vertical-align: middle;
+      }
+      tbody tr:hover { background: var(--fill-tertiary); }
+      tbody tr.selected { background: var(--primary-bg); }
+      td.col-actions { text-align: right; white-space: nowrap; }
+      td.col-actions a {
+        color: var(--primary); text-decoration: none; font-size: 14px;
+      }
+      td.col-actions a:hover { color: var(--primary-hover); }
+      td.col-actions .divider {
+        display: inline-block; width: 1px; height: 14px; background: var(--border);
+        margin: 0 8px; vertical-align: middle;
+      }
+
+      /* ── Pagination (antd standard) ────────── */
+      .pagination {
+        display: flex; align-items: center; justify-content: flex-end;
+        gap: 8px; padding: 16px 24px; font-size: 14px; color: var(--text);
+      }
+      .pagination .total { color: var(--text-secondary); margin-right: 8px; }
+      .pagination .page-btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-width: 32px; height: 32px; padding: 0 6px;
+        border: 1px solid var(--border); border-radius: var(--radius);
+        background: var(--bg-container); color: var(--text);
+        font-size: 14px; cursor: pointer; transition: all 0.2s;
+      }
+      .pagination .page-btn:hover {
+        color: var(--primary); border-color: var(--primary);
+      }
+      .pagination .page-btn.active {
+        background: var(--primary); color: #fff; border-color: var(--primary);
+      }
+      .pagination .page-btn:disabled {
+        color: var(--text-disabled); border-color: var(--border-secondary);
+        cursor: not-allowed; background: var(--bg-container);
+      }
+      .pagination .page-btn:disabled:hover {
+        color: var(--text-disabled); border-color: var(--border-secondary);
+      }
+      .pagination .size-select {
+        height: 32px; padding: 0 8px; border: 1px solid var(--border);
+        border-radius: var(--radius); font-size: 14px; color: var(--text);
+        background: var(--bg-container); cursor: pointer;
+      }
+      .pagination .jumper {
+        display: flex; align-items: center; gap: 8px; color: var(--text-secondary);
+      }
+      .pagination .jumper input {
+        width: 48px; height: 32px; text-align: center;
+        border: 1px solid var(--border); border-radius: var(--radius);
+        font-size: 14px; outline: none;
+      }
+      .pagination .jumper input:focus {
+        border-color: var(--primary); box-shadow: 0 0 0 2px rgba(78,95,246,0.1);
+      }
+
+      /* ── Menu (sidebar) ────────────────────── */
+      .sider {
+        width: 220px; background: var(--bg-container); padding: 8px 0;
+        border-right: 1px solid var(--border-secondary); min-height: 400px;
+      }
+      .menu-group-title {
+        padding: 8px 16px 4px; font-size: 12px; color: var(--text-description);
+        font-weight: 500;
+      }
+      .menu-item {
+        display: flex; align-items: center; gap: 10px;
+        padding: 8px 16px; margin: 2px 8px; border-radius: var(--radius);
+        color: var(--text); cursor: pointer; transition: background 0.15s;
+        font-size: 14px; text-decoration: none;
+      }
+      .menu-item:hover { background: var(--fill-tertiary); }
+      .menu-item.active {
+        background: var(--primary-bg); color: var(--primary); font-weight: 500;
+      }
+      .menu-item .icon { width: 16px; text-align: center; flex-shrink: 0; }
+
+      /* ── Breadcrumb ────────────────────────── */
+      .breadcrumb {
+        display: flex; align-items: center; gap: 8px;
+        font-size: 14px; color: var(--text-description);
+      }
+      .breadcrumb a { color: var(--text-secondary); text-decoration: none; }
+      .breadcrumb a:hover { color: var(--primary); }
+      .breadcrumb .sep { color: var(--text-disabled); }
+      .breadcrumb .current { color: var(--text); }
+
+      /* ── Form ──────────────────────────────── */
+      .form-item { margin-bottom: 24px; }
+      .form-label {
+        display: block; margin-bottom: 8px; font-size: 14px; color: var(--text);
+      }
+      .form-label .required { color: var(--error); margin-right: 4px; }
+
+      /* ── Modal ─────────────────────────────── */
+      .modal-mask {
+        position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 1000;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .modal {
+        background: var(--bg-container); border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-3); width: 520px; max-width: 90vw;
+      }
+      .modal-header {
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 20px 24px 0;
+      }
+      .modal-title { font-size: 16px; font-weight: 600; }
+      .modal-close { cursor: pointer; color: var(--text-description); font-size: 16px; background: none; border: none; }
+      .modal-body { padding: 16px 24px; }
+      .modal-footer {
+        display: flex; justify-content: flex-end; gap: 8px;
+        padding: 12px 24px 20px;
+      }
+
+      /* ── Layout (admin shell) ──────────────── */
+      .admin-header {
+        height: 56px; background: var(--bg-container);
+        border-bottom: 1px solid var(--border-secondary);
+        display: flex; align-items: center; padding: 0 24px;
+        box-shadow: var(--shadow-1);
+      }
+      .admin-header .logo { font-size: 16px; font-weight: 600; color: var(--primary); }
+      .admin-header .nav {
+        display: flex; gap: 24px; margin-left: 40px;
+      }
+      .admin-header .nav a {
+        color: var(--text-secondary); text-decoration: none; font-size: 14px;
+        padding: 16px 0; border-bottom: 2px solid transparent;
+        transition: color 0.15s;
+      }
+      .admin-header .nav a:hover { color: var(--text); }
+      .admin-header .nav a.active {
+        color: var(--primary); border-bottom-color: var(--primary); font-weight: 500;
+      }
+      .admin-layout {
+        display: flex; min-height: calc(100vh - 56px);
+      }
+      .admin-content { flex: 1; padding: 24px; }
+    </style>
+  </head>
+  <body>
+    <div class="demo">
+
+      <!-- Buttons -->
+      <h2>Buttons</h2>
+      <div class="row">
+        <button class="btn btn-primary">主要按钮</button>
+        <button class="btn btn-outlined">默认按钮</button>
+        <button class="btn btn-text">文本按钮</button>
+        <a class="btn btn-link">链接按钮</a>
+        <button class="btn btn-danger">危险按钮</button>
+        <button class="btn btn-primary" disabled>禁用</button>
+      </div>
+      <div class="row">
+        <button class="btn btn-primary btn-sm">小号</button>
+        <button class="btn btn-primary">默认</button>
+        <button class="btn btn-primary btn-lg">大号</button>
+      </div>
+
+      <!-- Tags & Status -->
+      <h2>Tags & Status</h2>
+      <div class="row">
+        <span class="tag tag-default">默认</span>
+        <span class="tag tag-primary">处理中</span>
+        <span class="tag tag-success">成功</span>
+        <span class="tag tag-warning">警告</span>
+        <span class="tag tag-error">错误</span>
+      </div>
+      <div class="row">
+        <span class="status-dot success">已启用</span>
+        <span class="status-dot warning">待激活</span>
+        <span class="status-dot error">已禁用</span>
+        <span class="status-dot default">未知</span>
+      </div>
+
+      <!-- Card -->
+      <h2>Card</h2>
+      <div class="card" style="max-width:480px">
+        <div class="card-title">卡片标题</div>
+        <p style="color:var(--text-secondary)">卡片内容区域，内边距 24px，标题与内容间距 16px。</p>
+      </div>
+
+      <!-- Table with Pagination -->
+      <h2>Table（antd 标准表格 + 分页）</h2>
+      <div class="table-wrapper">
+        <div class="table-toolbar">
+          <div class="table-toolbar-left">
+            <div class="input-search">
+              <input class="input" placeholder="搜索应用名称" style="width:220px" />
+              <span class="search-icon">🔍</span>
+            </div>
+          </div>
+          <div class="table-toolbar-right">
+            <button class="btn btn-outlined">添加应用</button>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>应用名称</th>
+              <th>访问网络</th>
+              <th>创建时间</th>
+              <th style="text-align:right">操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>KM</td>
+              <td>
+                <span class="tag tag-primary">仅内网</span>
+                <span class="tag tag-success">内网+外网</span>
+              </td>
+              <td>2024-08-19 14:00:00</td>
+              <td class="col-actions">
+                <a href="#">编辑</a>
+                <span class="divider"></span>
+                <a href="#" style="color:var(--error)">移除</a>
+              </td>
+            </tr>
+            <tr>
+              <td>TAPD</td>
+              <td><span class="tag tag-primary">仅内网</span></td>
+              <td>2024-08-19 14:00:00</td>
+              <td class="col-actions">
+                <a href="#">编辑</a>
+                <span class="divider"></span>
+                <a href="#" style="color:var(--error)">移除</a>
+              </td>
+            </tr>
+            <tr>
+              <td>P4</td>
+              <td><span class="tag tag-primary">仅内网</span></td>
+              <td>2024-08-19 14:00:00</td>
+              <td class="col-actions">
+                <a href="#">编辑</a>
+                <span class="divider"></span>
+                <a href="#" style="color:var(--error)">移除</a>
+              </td>
+            </tr>
+            <tr>
+              <td>门禁</td>
+              <td>
+                <span class="tag tag-primary">仅内网</span>
+                <span class="tag tag-success">内网+外网</span>
+              </td>
+              <td>2024-08-19 14:00:00</td>
+              <td class="col-actions">
+                <a href="#">编辑</a>
+                <span class="divider"></span>
+                <a href="#" style="color:var(--error)">移除</a>
+              </td>
+            </tr>
+            <tr>
+              <td>Wave</td>
+              <td>
+                <span class="tag tag-primary">仅内网</span>
+                <span class="tag tag-success">内网+外网</span>
+              </td>
+              <td>2024-08-19 14:00:00</td>
+              <td class="col-actions">
+                <a href="#">编辑</a>
+                <span class="divider"></span>
+                <a href="#" style="color:var(--error)">移除</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="pagination">
+          <span class="total">共 500 条</span>
+          <button class="page-btn" disabled>&lt;</button>
+          <button class="page-btn active">1</button>
+          <button class="page-btn">2</button>
+          <button class="page-btn">3</button>
+          <button class="page-btn">4</button>
+          <button class="page-btn">5</button>
+          <button class="page-btn">&gt;</button>
+          <select class="size-select">
+            <option>10条/页</option>
+            <option>20条/页</option>
+            <option>50条/页</option>
+            <option>100条/页</option>
+          </select>
+          <span class="jumper">
+            跳至
+            <input type="text" />
+            页
+          </span>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <h2>Form</h2>
+      <div class="card" style="max-width:480px">
+        <div class="form-item">
+          <label class="form-label"><span class="required">*</span>用户名</label>
+          <input class="input" placeholder="请输入用户名" style="width:100%" />
+        </div>
+        <div class="form-item">
+          <label class="form-label"><span class="required">*</span>角色</label>
+          <select class="select" style="width:100%">
+            <option value="">请选择角色</option>
+            <option>管理员</option>
+            <option>开发者</option>
+            <option>运营</option>
+          </select>
+        </div>
+        <div class="form-item">
+          <label class="form-label">备注</label>
+          <input class="input" placeholder="选填" style="width:100%" />
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end">
+          <button class="btn btn-outlined">取消</button>
+          <button class="btn btn-primary">提交</button>
+        </div>
+      </div>
+
+      <!-- Breadcrumb -->
+      <h2>Breadcrumb</h2>
+      <nav class="breadcrumb">
+        <a href="#">首页</a>
+        <span class="sep">/</span>
+        <a href="#">权限管理</a>
+        <span class="sep">/</span>
+        <span class="current">角色列表</span>
+      </nav>
+
+      <!-- Admin Layout Shell -->
+      <h2>Admin Layout</h2>
+      <div style="border:1px solid var(--border-secondary);border-radius:var(--radius-lg);overflow:hidden">
+        <div class="admin-header">
+          <span class="logo">账号权限中心</span>
+          <nav class="nav">
+            <a href="#">账号管理</a>
+            <a href="#">组织管理</a>
+            <a href="#" class="active">权限管理</a>
+            <a href="#">应用管理</a>
+            <a href="#">系统设置</a>
+          </nav>
+        </div>
+        <div class="admin-layout">
+          <aside class="sider">
+            <div class="menu-item active">
+              <span class="icon">📋</span> 业务管理
+            </div>
+            <div class="menu-item">
+              <span class="icon">👥</span> 用户组
+            </div>
+            <div class="menu-item">
+              <span class="icon">🔑</span> 角色管理
+            </div>
+            <div class="menu-item">
+              <span class="icon">🛡️</span> 权限管理
+            </div>
+            <div class="menu-group-title">日志</div>
+            <div class="menu-item">
+              <span class="icon">📝</span> 登录日志
+            </div>
+            <div class="menu-item">
+              <span class="icon">📜</span> 变更日志
+            </div>
+          </aside>
+          <main class="admin-content" style="background:var(--bg-layout)">
+            <nav class="breadcrumb" style="margin-bottom:16px">
+              <a href="#">权限管理</a>
+              <span class="sep">/</span>
+              <span class="current">角色列表</span>
+            </nav>
+            <div class="card">
+              <p style="color:var(--text-secondary)">内容区域 — 表格、表单或详情页在此渲染。</p>
+            </div>
+          </main>
+        </div>
+      </div>
+
+    </div>
+  </body>
+</html>

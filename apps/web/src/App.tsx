@@ -488,12 +488,21 @@ export function App() {
   // config has merged so we never overwrite a daemon-stored selection.
   useEffect(() => {
     if (!daemonConfigLoaded || dsLoading) return;
-    if (config.designSystemId) return;
     if (designSystems.length === 0) return;
+    const hasOtakus = designSystems.some((d) => d.id === 'otakus-design');
+    if (
+      config.designSystemId &&
+      !(config.designSystemId === 'default' && hasOtakus)
+    ) return;
     const id =
-      designSystems.find((d) => d.id === 'default')?.id ?? designSystems[0]!.id;
+      designSystems.find((d) => d.id === 'otakus-design')?.id ??
+      designSystems.find((d) => d.id === 'default')?.id ??
+      designSystems[0]!.id;
     setConfig((prev) => {
-      if (prev.designSystemId) return prev;
+      if (
+        prev.designSystemId &&
+        !(prev.designSystemId === 'default' && hasOtakus)
+      ) return prev;
       const next: AppConfig = { ...prev, designSystemId: id };
       saveConfig(next);
       void syncConfigToDaemon(next);

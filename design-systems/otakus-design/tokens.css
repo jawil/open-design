@@ -1,0 +1,145 @@
+/*
+ * Otakus Design — Light theme token contract
+ * Source: @otakus/design@0.11.1 dist/light.css + es/styles/theme/token
+ * CSS variable prefix: --otakus-
+ */
+:root {
+  /* ── Brand / Seed ───────────────────────────────── */
+  --otakus-color-primary: #4e5ff6;
+  --otakus-color-success: #019050;
+  --otakus-color-warning: #da8006;
+  --otakus-color-error: #dc4947;
+  --otakus-color-info: #4e5ff6;
+  --otakus-color-link: #4e5ff6;
+
+  /* ── Primary scale ──────────────────────────────── */
+  --otakus-color-primary-bg: #edf1ff;
+  --otakus-color-primary-bg-hover: #d3ddfd;
+  --otakus-color-primary-border: #c4d1fe;
+  --otakus-color-primary-border-hover: #a3b7fe;
+  --otakus-color-primary-hover: #667eff;
+  --otakus-color-primary-active: #3c47d5;
+  --otakus-color-primary-text: #3c47d5;
+  --otakus-color-primary-text-hover: #4e5ff6;
+  --otakus-color-primary-text-active: #2f3a9d;
+
+  /* ── Error scale ────────────────────────────────── */
+  --otakus-color-error-bg: #ffedea;
+  --otakus-color-error-bg-hover: #fed2cb;
+  --otakus-color-error-border: #ffc6bd;
+  --otakus-color-error-border-hover: #ffa195;
+  --otakus-color-error-hover: #fa625a;
+  --otakus-color-error-active: #b43a3a;
+  --otakus-color-error-text: #b43a3a;
+  --otakus-color-error-text-hover: #dc4947;
+  --otakus-color-error-text-active: #892d2e;
+
+  /* ── Success scale ──────────────────────────────── */
+  --otakus-color-success-bg: #e2f9e5;
+  --otakus-color-success-bg-hover: #aeedba;
+  --otakus-color-success-border: #8be6a1;
+  --otakus-color-success-border-hover: #44d177;
+  --otakus-color-success-hover: #03ab5c;
+  --otakus-color-success-active: #047543;
+  --otakus-color-success-text: #047543;
+  --otakus-color-success-text-hover: #019050;
+  --otakus-color-success-text-active: #075c36;
+
+  /* ── Warning scale ──────────────────────────────── */
+  --otakus-color-warning-bg: #ffefdd;
+  --otakus-color-warning-bg-hover: #ffd6aa;
+  --otakus-color-warning-border: #ffc98e;
+  --otakus-color-warning-border-hover: #fda640;
+  --otakus-color-warning-hover: #f6981c;
+  --otakus-color-warning-active: #b96a06;
+  --otakus-color-warning-text: #a95f08;
+  --otakus-color-warning-text-hover: #c97507;
+  --otakus-color-warning-text-active: #884d14;
+
+  /* ── Neutral / Text ─────────────────────────────── */
+  --otakus-color-text: #00030ee0;
+  --otakus-color-text-secondary: #00052a9e;
+  --otakus-color-text-description: #02062b6e;
+  --otakus-color-text-disabled: #0307333b;
+  --otakus-color-text-heading: #00030ee0;
+  --otakus-color-text-label: #00052a9e;
+  --otakus-color-text-placeholder: #02062b6e;
+  --otakus-color-text-light-solid: #f8f8fa;
+  --otakus-color-icon: #02062b6e;
+  --otakus-color-icon-hover: #00030ee0;
+
+  /* ── Neutral / Background ───────────────────────── */
+  --otakus-color-bg-base: #ffffff;
+  --otakus-color-bg-container: #ffffff;
+  --otakus-color-bg-elevated: #ffffff;
+  --otakus-color-bg-layout: #f8f8fa;
+  --otakus-color-bg-spotlight: #2d2f3f;
+  --otakus-color-bg-mask: #00000073;
+  --otakus-color-bg-text-hover: #eaeaf0;
+  --otakus-color-bg-text-active: #dddde5;
+  --otakus-color-bg-container-disabled: #f1f1f5;
+
+  /* ── Neutral / Border ───────────────────────────── */
+  --otakus-color-border: #00003721;
+  --otakus-color-border-secondary: #00004414;
+  --otakus-color-split: #00004414;
+  --otakus-color-border-bg: #ffffff;
+
+  /* ── Neutral / Fill ─────────────────────────────── */
+  --otakus-color-fill: #dddde5;
+  --otakus-color-fill-secondary: #eaeaf0;
+  --otakus-color-fill-tertiary: #f1f1f5;
+  --otakus-color-fill-quaternary: #f8f8fa;
+  --otakus-color-fill-content: #eaeaf0;
+  --otakus-color-fill-content-hover: #dddde5;
+  --otakus-color-fill-alter: #f8f8fa;
+
+  /* ── Control ────────────────────────────────────── */
+  --otakus-control-item-bg-active: #edf1ff;
+  --otakus-control-item-bg-active-hover: #d3ddfd;
+  --otakus-control-item-bg-active-disabled: #dddde5;
+  --otakus-control-item-bg-hover: #f1f1f5;
+  --otakus-control-outline: #0037e11a;
+  --otakus-control-height: 32;
+
+  /* ── Typography ─────────────────────────────────── */
+  --otakus-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, 'Noto Sans', sans-serif,
+    'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --otakus-font-family-code: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+  --otakus-font-size: 14;
+  --otakus-font-size-xs: 10;
+  --otakus-font-size-sm: 12;
+  --otakus-font-size-lg: 16;
+  --otakus-font-size-xl: 20;
+
+  /* ── Border Radius ──────────────────────────────── */
+  --otakus-border-radius: 6;
+  --otakus-border-radius-xs: 2;
+  --otakus-border-radius-sm: 4;
+  --otakus-border-radius-lg: 8;
+  --otakus-border-radius-xl: 12;
+
+  /* ── Sizing ─────────────────────────────────────── */
+  --otakus-size-unit: 4;
+  --otakus-size-step: 4;
+  --otakus-size-xxl: 36;
+  --otakus-size-xxxl: 48;
+  --otakus-header-height: 56;
+
+  /* ── Shadows ────────────────────────────────────── */
+  --otakus-color-shadow-1: #16165808;
+  --otakus-color-shadow-2: #00004414;
+  --otakus-color-shadow-3: #0a0a401c;
+  --otakus-box-shadow: 0px 0px 2px 0px var(--otakus-color-split), 0px 6px 8px 0px var(--otakus-color-shadow-1), 0px 24px 48px -4px var(--otakus-color-shadow-3);
+  --otakus-box-shadow-secondary: 0px 0px 2px 0px var(--otakus-color-split), 0px 2px 4px 0px var(--otakus-color-shadow-1), 0px 12px 24px -2px var(--otakus-color-shadow-2);
+  --otakus-box-shadow-tertiary: 0px 4px 8px 0px #01020b0a, 0px 1px 4px 0px #01020b0f, 0px 0px 0px 1px #1e2b7614;
+  --otakus-card-default-shadow: 0px 3px 3px -1px var(--otakus-color-shadow-1);
+  --otakus-card-active-shadow: 0px 2px 2px -2px var(--otakus-color-shadow-1), 0px 12px 24px -12px var(--otakus-color-shadow-3);
+
+  /* ── Motion ─────────────────────────────────────── */
+  --otakus-motion-ease-out: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --otakus-motion-ease-in-out: cubic-bezier(0.645, 0.045, 0.355, 1);
+  --otakus-motion-ease-out-back: cubic-bezier(0.12, 0.4, 0.29, 1.46);
+  --otakus-motion-ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+}
