@@ -110,8 +110,8 @@ import { isRenderableSketchJson, SketchPreview } from './SketchPreview';
 
 type TranslateFn = (key: keyof Dict, vars?: Record<string, string | number>) => string;
 type SlideState = { active: number; count: number };
-type BoardTool = 'inspect' | 'pod';
-type StrokePoint = { x: number; y: number };
+export type BoardTool = 'inspect' | 'pod';
+export type StrokePoint = { x: number; y: number };
 export type ManualEditPendingStyleSave = {
   id: string;
   styles: Partial<ManualEditStyles>;
@@ -186,7 +186,7 @@ const PREVIEW_VIEWPORT_PRESETS: PreviewViewportPreset[] = [
 // purpose — open-slide's design tokens panel only edits global tokens, so
 // the per-element delta is small + obvious + cheap to read back from
 // getComputedStyle on the iframe side.
-type InspectStyleSnapshot = {
+export type InspectStyleSnapshot = {
   color?: string;
   backgroundColor?: string;
   fontSize?: string;
@@ -201,7 +201,7 @@ type InspectStyleSnapshot = {
   lineHeight?: string;
 };
 
-type InspectTarget = {
+export type InspectTarget = {
   elementId: string;
   selector: string;
   label: string;
@@ -662,7 +662,17 @@ export function FileViewer({
     );
   }
   if (rendererMatch?.renderer.id === 'react-component') {
-    return <ReactComponentPreview projectId={projectId} file={file} />;
+    return (
+      <ReactComponentPreview
+        projectId={projectId}
+        file={file}
+        previewComments={previewComments}
+        onSavePreviewComment={onSavePreviewComment}
+        onRemovePreviewComment={onRemovePreviewComment}
+        onSendBoardCommentAttachments={onSendBoardCommentAttachments}
+        streaming={streaming}
+      />
+    );
   }
   if (rendererMatch?.renderer.id === 'markdown') {
     return <MarkdownViewer projectId={projectId} file={file} />;
@@ -1988,7 +1998,7 @@ export function CommentSidePanel({
 // is collapsed to its opaque RGB equivalent here. Most agent-generated HTML
 // uses opaque colors, so this is a known cosmetic limitation — a
 // semi-transparent source value will display in the panel as fully opaque.
-function rgbToHex(value: string | undefined): string {
+export function rgbToHex(value: string | undefined): string {
   if (!value) return '#000000';
   const v = value.trim();
   if (v.startsWith('#') && (v.length === 7 || v.length === 4)) {
@@ -2015,17 +2025,17 @@ function rgbToHex(value: string | undefined): string {
 // silently floored to 0 by the slider clamp without the regex agreeing.
 // If a future control needs negative values (e.g. margin), thread an
 // explicit `allowNegative` flag rather than reintroducing `-?` here.
-function pxToNumber(value: string | undefined): number {
+export function pxToNumber(value: string | undefined): number {
   if (!value) return 0;
   const m = value.trim().match(/^(\d+(?:\.\d+)?)/);
   return m ? Number(m[1]) : 0;
 }
 
-function clamp(n: number, lo: number, hi: number): number {
+export function clamp(n: number, lo: number, hi: number): number {
   return Math.max(lo, Math.min(hi, n));
 }
 
-function InspectPanel({
+export function InspectPanel({
   target,
   onApply,
   onResetElement,

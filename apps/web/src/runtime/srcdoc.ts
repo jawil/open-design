@@ -654,7 +654,7 @@ function injectSandboxShim(doc: string): string {
 // trusts any parent that can postMessage to it and relies on iframe
 // sandboxing + the prop allow-list / value sanitization below to contain
 // damage. Any parent able to postMessage here can already mount the iframe.
-function injectSelectionBridge(
+export function injectSelectionBridge(
   doc: string,
   options: { initialCommentMode?: boolean; initialInspectMode?: boolean } = {},
 ): string {

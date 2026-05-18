@@ -1,4 +1,5 @@
-import { injectSnapshotBridge } from './srcdoc';
+import { injectSelectionBridge, injectSnapshotBridge } from './srcdoc';
+import { injectReactInspectBridge } from './react-inspect-bridge';
 
 /**
  * React-component artifact preview srcdoc builder.
@@ -44,6 +45,17 @@ interface ReactComponentSrcdocOptions {
    * the runtime entry's `globalThis.Babel` lookup resolves.
    */
   babelUrl?: string;
+  /**
+   * Whether to start with comment-board mode active. The host can
+   * toggle this at runtime via `postMessage({ type: 'od:comment-mode',
+   * enabled, mode })` — this just seeds the initial state.
+   */
+  initialCommentMode?: boolean;
+  /**
+   * Whether to start with inspect mode active. Toggle at runtime via
+   * `postMessage({ type: 'od:inspect-mode', enabled })`.
+   */
+  initialInspectMode?: boolean;
 }
 
 const DEFAULT_RUNTIME_URL_PATH = '/preview-runtime.js';
@@ -96,7 +108,13 @@ interface PreparedSource {
 
 export function buildReactComponentSrcdoc(
   source: string,
-  { title, runtimeUrl, babelUrl }: ReactComponentSrcdocOptions,
+  {
+    title,
+    runtimeUrl,
+    babelUrl,
+    initialCommentMode = false,
+    initialInspectMode = false,
+  }: ReactComponentSrcdocOptions,
 ): string {
   const prepared = prepareReactComponentSource(source);
   const safeTitle = escapeHtml(title || 'React component');
@@ -255,12 +273,24 @@ export function buildReactComponentSrcdoc(
     </script>
   </body>
 </html>`;
-  // Reuse the HTML preview's snapshot bridge so the Draw button's
-  // "send drawing" capture works for React previews too. The bridge
-  // listens for `od:snapshot` postMessages, serializes the iframe DOM,
-  // rasterizes it via SVG <foreignObject>, and replies with a dataUrl.
-  // Same protocol PreviewDrawOverlay already speaks for HTML artifacts.
-  return injectSnapshotBridge(doc);
+  // Reuse the HTML preview's bridges so the Draw / Inspect / Comment
+  // toolbar buttons (which speak `od:snapshot` / `od:inspect-mode` /
+  // `od:comment-mode` postMessages) work identically for React
+  // previews. The bridges only ATTACH listeners; the host enables /
+  // disables modes at runtime via postMessage.
+  // Layer the bridges:
+  //   snapshot   — `od:snapshot` for Draw screenshot capture
+  //   selection  — `od:inspect-mode` / `od:comment-mode` / `od:comment-target`
+  //   react-inspect — `od:react-component-request` / -result, identifies the
+  //                   nearest React component above the clicked DOM node so
+  //                   the host can show "Button [type='primary']" instead of
+  //                   "button.ant-btn.css-mncuj7"
+  return injectReactInspectBridge(
+    injectSelectionBridge(injectSnapshotBridge(doc), {
+      initialCommentMode,
+      initialInspectMode,
+    }),
+  );
 }
 
 /**
