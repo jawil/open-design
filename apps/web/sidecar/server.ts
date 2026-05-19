@@ -27,7 +27,7 @@ import {
   type SidecarRuntimeContext,
 } from "@open-design/sidecar";
 
-const HOST = process.env.OD_HOST || "127.0.0.1";
+const HOST = process.env.OD_HOST || "0.0.0.0";
 if (process.env.OD_HOST != null && !/^[a-zA-Z0-9._\-:[\]@]+$/.test(process.env.OD_HOST)) {
   throw new Error(`OD_HOST contains invalid characters: ${process.env.OD_HOST}`);
 }
@@ -89,7 +89,7 @@ function resolveWebRoot(): string {
 }
 
 function parsePort(value: string | undefined): number {
-  if (value == null || value.trim().length === 0) return 0;
+  if (value == null || value.trim().length === 0 || value.trim() === "0") return 8080;
   const port = Number(value);
   if (!Number.isInteger(port) || port < 0 || port > 65535) {
     throw new Error(`${WEB_PORT_ENV} must be an integer between 0 and 65535`);
@@ -246,6 +246,14 @@ export function normalizeDaemonProxyOriginHeader(options: {
   webPort: number;
 }): string | undefined {
   if (options.origin == null || options.origin.length === 0) return options.origin;
+
+  // When bound to all interfaces, treat any origin targeting our web port as trusted
+  if (HOST === "0.0.0.0") {
+    try {
+      const parsed = new URL(options.origin);
+      if (parsed.port === String(options.webPort)) return options.daemonOrigin;
+    } catch { /* fall through */ }
+  }
 
   const schemes = ["http", "https"];
   const loopbackHosts = ["127.0.0.1", "localhost", "[::1]", HOST];
